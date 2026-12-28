@@ -1,5 +1,4 @@
-
-name: Build Green Music APK
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -9,14 +8,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Download project
         uses: actions/checkout@v4
 
       - name: Extract project ZIP
         run: |
-          unzip -q GreenMusicAndroid_Project.zip -d extracted
+          unzip -o MusicPlayer-AutoScan-APK.zip -d extracted
+          ls -R extracted
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -24,22 +23,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.7'
 
       - name: Build APK
         run: |
-          gradle -p extracted/GreenMusicAndroid assembleDebug
+          gradle -p extracted assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: GreenMusic-APK
-          path: extracted/GreenMusicAndroid/app/build/outputs/apk/debug/app-debug.apk
+          name: MusicPlayer-APK
+          path: extracted/app/build/outputs/apk/debug/app-debug.apk
